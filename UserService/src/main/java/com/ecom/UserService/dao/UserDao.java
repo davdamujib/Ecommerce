@@ -1,0 +1,43 @@
+package com.ecom.UserService.dao;
+
+import com.ecom.commonEntity.Enum.Status;
+import com.ecom.commonEntity.entity.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class UserDao {
+
+    @Autowired
+    private MasterDao masterDao;
+
+    public User saveUser(User user){
+        return masterDao.getUserRepository().save(user);
+    }
+
+    public List<User> getUser(){
+        return masterDao.getUserRepository().findAll();
+    }
+
+    public List<User> userFindAllByStatus(Status status){
+        return masterDao.getUserRepository().findAllByStatus(status);
+    }
+
+    public Optional<User> userFindByIdAndStatus(long id, Status status){
+        return masterDao.getUserRepository().findByUserIdAndStatus(id,status);
+    }
+
+    public Optional<User> userFindById(long id){
+        return masterDao.getUserRepository().findById(id);
+    }
+
+    public void deleteUser(long id){
+        masterDao.getUserRepository().deleteById(id);
+    }
+
+
+
+}

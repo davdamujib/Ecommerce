@@ -1,0 +1,6 @@
+spring :
+  application :
+    name : comenEntity
+
+  server :
+    port : 8182
