@@ -2,12 +2,13 @@ package com.ecom.product.dao;
 
 import com.ecom.commonEntity.Enum.Status;
 import com.ecom.commonEntity.entity.Category;
-import jdk.jshell.Snippet;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class CategoryDao {
 
     @Autowired
@@ -18,7 +19,7 @@ public class CategoryDao {
     }
 
     public Category categoryFindByName(String name){
-        return masterDao.getCategoryRepo().findByName(name);
+        return masterDao.getCategoryRepo().findByCatName(name);
     }
 
     public List<Category> CategoryFindAllByStatus(Status status){

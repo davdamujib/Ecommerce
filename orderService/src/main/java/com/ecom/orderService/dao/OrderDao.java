@@ -1,0 +1,53 @@
+package com.ecom.orderService.dao;
+
+import com.ecom.commonEntity.Enum.Status;
+import com.ecom.commonEntity.entity.OrderItem;
+import com.ecom.commonEntity.entity.Orders;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class OrderDao {
+
+    @Autowired
+    private MasterDao masterDao;
+
+    public Orders saveOrder(Orders orders){
+        return masterDao.getOrderRepo().save(orders);
+    }
+
+    public OrderItem saveOrderItem(OrderItem orders){
+        return masterDao.getOrderItemRepo().save(orders);
+    }
+
+    public List<OrderItem> saveAllOrderItem(List<OrderItem> orderItem){
+        return masterDao.getOrderItemRepo().saveAll(orderItem);
+    }
+
+    public List<Orders> saveAll(List<Orders> orders) {
+        return masterDao.getOrderRepo().saveAll(orders);
+    }
+
+    public List<Orders> findByUserIdAndStatus(Long userId, Status status){
+        return masterDao.getOrderRepo().findByUserIdAndStatus(userId,status);
+    }
+
+    public List<OrderItem> findByUserIdAndStatusOrderItem(Long userId, Status status) {
+        return masterDao.getOrderItemRepo().findByUserIdAndStatus(userId, status);
+    }
+
+    public List<OrderItem> findByOrderId(Long orderId) {
+        return masterDao.getOrderItemRepo().findByOrderId(orderId);
+    }
+
+    public List<OrderItem> findAllOrder(){
+        return masterDao.getOrderItemRepo().findAll();
+    }
+
+    public Optional<Orders> findById(Long orderId){
+        return masterDao.getOrderRepo().findById(orderId);
+    }
+}

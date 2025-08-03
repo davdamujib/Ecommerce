@@ -1,7 +1,6 @@
 package com.ecom.product.dao;
 
-import com.ecom.product.Repo.CategoryRepo;
-import com.ecom.product.Repo.ProductRepo;
+import com.ecom.product.repository.*;
 import lombok.Data;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -10,8 +9,17 @@ import org.springframework.stereotype.Component;
 @Data
 public class MasterDao {
     @Autowired
-    private CategoryRepo categoryRepo;
+    private CategoryRepository categoryRepo;
 
     @Autowired
-    private ProductRepo productRepo;
+    private ProductRepository productRepo;
+
+    @Autowired
+    private CartRepository cartRepo;
+
+    @Autowired
+    private CartItemRepository cartItemsRepo;
+
+    @Autowired
+    private UserRepository userRepo;
 }

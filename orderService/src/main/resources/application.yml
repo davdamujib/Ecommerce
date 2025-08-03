@@ -1,0 +1,35 @@
+spring :
+  application :
+    name : orderService
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce
+    username: root
+    password: Faizdava@123
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: faizdava63@gmail.com
+    password: jmsa ijab xtkk pium
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+#Rabbitmq
+rabbitmq:
+  host: localhost
+  port: 5672
+  username: guest
+  password: guest
+
+server :
+  port : 8182

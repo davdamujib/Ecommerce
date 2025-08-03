@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("api/user/service")
+@RequestMapping("/api/v1/user")
 public class UserController {
 
     @Autowired
@@ -15,7 +15,7 @@ public class UserController {
 
     @PostMapping("/")
     public ResponseModel saveUser(@RequestBody UserDto userDto){
-    return userService.saveUser(userDto);
+    return userService.addUser(userDto);
     }
 
     @GetMapping("/")
@@ -34,12 +34,12 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseModel getUserById(@PathVariable long id){
-        return userService.userFindById(id);
+    public ResponseModel getUser(@PathVariable Long id){
+        return userService.getUser(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseModel deleteUser(@PathVariable long id){
+    public ResponseModel deleteUser(@PathVariable Long id){
         return userService.deleteUser(id);
     }
 

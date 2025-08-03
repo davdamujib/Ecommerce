@@ -1,12 +1,16 @@
 package com.ecom.product.dao;
 
 import com.ecom.commonEntity.Enum.Status;
+import com.ecom.commonEntity.dto.ProductFeedDto;
 import com.ecom.commonEntity.entity.Product;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class ProductDao {
     @Autowired
     private MasterDao masterDao;
@@ -15,8 +19,8 @@ public class ProductDao {
         return masterDao.getProductRepo().save(product);
     }
 
-    public List<Product> productFindAllByStatus(Status status){
-        return masterDao.getProductRepo().findAllByStatus(Status.ACTIVE);
+    public Page<ProductFeedDto> productFindAllByStatus(Pageable pageable){
+        return masterDao.getProductRepo().fetchAllProducts(pageable);
     }
 
     public Optional<Product> productFindById(long id){
@@ -24,6 +28,6 @@ public class ProductDao {
     }
 
     public Optional<Product> productFindByIdAndStatus(long id,Status status){
-        return masterDao.getProductRepo().findByproductIDAndStatus(id,status);
+        return masterDao.getProductRepo().findByproductIdAndStatus(id,status);
     }
 }

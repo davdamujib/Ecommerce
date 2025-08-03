@@ -1,0 +1,113 @@
+@Override
+    public ResponseModel addOrder(Long userId, Long addressId) {
+        try {
+            if (userId == null) {
+                return new ResponseModel(
+                        HttpStatus.BAD_REQUEST,
+                        null,
+                        "User ID must not be null."
+                );
+            }
+
+            User user = masterDao.getUserRepo()
+                    .findByUserIdAndStatus(userId, Status.ACTIVE)
+                    .orElseThrow(() -> new IllegalArgumentException("User not found."));
+
+            Address address = masterDao.getAddressRepo().findByUser_UserIdAndAddressId(userId, addressId)
+                    .orElseThrow(() -> new IllegalArgumentException("Valid address not found for user."));
+
+            List<CartItem> cartItems = masterDao.getCartItemsRepo().findByUserId(userId, Status.ACTIVE);
+
+            if (cartItems == null || cartItems.isEmpty()) {
+                return new ResponseModel(
+                        HttpStatus.BAD_REQUEST,
+                        null,
+                        "No cart items found for the user."
+                );
+            }
+
+            List<Orders> orders = cartItems.stream()
+                    .map(cartItem -> {
+                        try {
+                            Product product = cartItem.getProduct();
+                            Product validProduct = masterDao.getProductRepo()
+                                    .findByproductIDAndStatus(product.getProductId(), Status.ACTIVE)
+                                    .orElseThrow(()-> new IllegalArgumentException("Product Not Found."));
+
+                            double price = validProduct.getPrice() * cartItem.getQuantity();
+
+                            return Orders.builder()
+                                    .user(user)
+//                                    .product(validProduct)
+                                    .address(address)
+//                                    .qty(cartItem.getQuantity())
+                                    .totalAmount(price)
+                                    .orderStatus(OrderStatus.PENDING)
+                                    .status(Status.ACTIVE)
+                                    .createdAt(LocalDateTime.now())
+                                    .build();
+                        } catch (Exception e) {
+                            return null;
+                        }
+                    })
+                    .filter(Objects::nonNull)
+                    .toList();
+
+            if (orders.isEmpty()) {
+                return new ResponseModel(
+                        HttpStatus.BAD_REQUEST,
+                        null,
+                        "No valid orders could be created from the cart."
+                );
+            }
+
+            List<Orders> savedOrders = orderDao.saveAll(orders);
+
+//            masterDao.getCartItemsRepo().deleteAll(cartItems);
+
+            List<OrderResponseDto> responseDtos = savedOrders.stream()
+                    .map(OrderResponseDto::responseDto)
+                    .toList();
+
+//            try {
+//                for (OrderResponseDto dto : responseDtos) {
+//                    Map<String, String> map = Map.of(
+//                            "User Name", dto.getFullName(),
+//                            "Email", dto.getEmail(),
+//                            "Order Id", String.valueOf(dto.getOrderId()),
+//                            "Product Name", dto.getProductName(),
+//                            "Qty", String.valueOf(dto.getQty()),
+//                            "Price", String.valueOf(dto.getTotalAmount()),
+//                            "Message", "Your Order Is " + dto.getOrderStatus().toString()
+//                    );
+//
+//                    rabbitMQProducer.sendMessage(map.toString(), ECOMMERCE_MAIL_EXCHANGE, ROUTING_KEY_ORDER_PROCESSOR);
+//                }
+//            } catch (Exception e) {
+//                return new ResponseModel(
+//                        HttpStatus.INTERNAL_SERVER_ERROR,
+//                        null,
+//                        "Email Failed to send to " + user.getEmail() + " " + e
+//                );
+//            }
+
+            return new ResponseModel(
+                    HttpStatus.OK,
+                    responseDtos,
+                    "Order(s) placed successfully"
+            );
+
+        } catch (IllegalArgumentException e) {
+            return new ResponseModel(
+                    HttpStatus.BAD_REQUEST,
+                    null,
+                    e.getMessage()
+            );
+        } catch (Exception e) {
+            return new ResponseModel(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    null,
+                    "An unexpected error occurred while placing the order."
+            );
+        }
+    }

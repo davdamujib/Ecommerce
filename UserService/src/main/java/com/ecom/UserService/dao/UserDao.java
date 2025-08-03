@@ -18,26 +18,23 @@ public class UserDao {
         return masterDao.getUserRepository().save(user);
     }
 
-    public List<User> getUser(){
-        return masterDao.getUserRepository().findAll();
+//    public List<User> getUser(){
+//        return masterDao.getUserRepository().findAll();
+//    }
+
+    public List<Object[]> userFindAllByStatus(){
+        return masterDao.getUserRepository().fetchActiveUsersWithAddressInfo();
     }
 
-    public List<User> userFindAllByStatus(Status status){
-        return masterDao.getUserRepository().findAllByStatus(status);
-    }
-
-    public Optional<User> userFindByIdAndStatus(long id, Status status){
+    public Optional<User> userFindByIdAndStatus(Long id, Status status){
         return masterDao.getUserRepository().findByUserIdAndStatus(id,status);
     }
 
-    public Optional<User> userFindById(long id){
+    public Optional<User> userFindById(Long id){
         return masterDao.getUserRepository().findById(id);
     }
 
-    public void deleteUser(long id){
+    public void deleteUser(Long id){
         masterDao.getUserRepository().deleteById(id);
     }
-
-
-
 }
